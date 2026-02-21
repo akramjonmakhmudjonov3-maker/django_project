@@ -1,0 +1,19 @@
+{% extends "base/base.html" %} {% block content %}
+<h2>Home page!!!</h2>
+<p>{{users}}</p>
+{% if isAdmin %}
+<ul>
+  {% for user in users %} {% if user == "Mark" %}
+  <li style="color: red">{{forloop.counter0}}.{{user}}</li>
+  <a href="{% url 'hello_str' name=user %}">{{user}}</a>
+  {% else %}
+  <li>{{forloop.counter0}}.{{user}}</li>
+  <a href="{% url 'hello_str' name=user %}">{{user}}</a>
+
+  {% endif %} {% empty %}
+  <p>Пустой список</p>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Hello User</p>
+{% endif %} {% endblock content %}
