@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -76,11 +77,11 @@ WSGI_APPLICATION = 'beta_1.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'beta_1',           # Имя вашей базы данных
-        'USER': 'user_beta_1',         # Имя пользователя
-        'PASSWORD': 'cdpassword', # Пароль пользователя
-        'HOST': 'localhost',      # Хост (обычно localhost)
-        'PORT': '5432',           # Порт PostgreSQL (по умолчанию 5432)
+        'NAME': 'beta_1',           
+        'USER': 'user_beta_1',         
+        'PASSWORD': 'password', 
+        'HOST': 'localhost',      
+        'PORT': '5432',           
     }
 }
 
@@ -120,3 +121,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = os.path.join(BASE_DIR, "media")
